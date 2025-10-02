@@ -105,12 +105,13 @@
         </section>
     </main>
 
-    <footer>
+   <footer>
         <p>&copy; 2025 EmoKids. Apoyo a la comunicación.</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
+        // --- SELECCIÓN DE ELEMENTOS DEL DOM ---
         const dropArea = document.querySelector('.file-drop-area');
         const fileInput = document.getElementById('videoFile');
         const selectFileBtn = document.getElementById('selectFileBtn');
@@ -122,35 +123,32 @@
         const recommendationsList = document.getElementById('recommendationsList');
         const framesGallery = document.getElementById('framesGallery');
         const downloadReportBtn = document.getElementById('downloadReportBtn');
+        let myChart; // Variable para el gráfico
 
-        let myChart;
-
-        selectFileBtn.addEventListener('click', () => {
-            fileInput.click();
-        });
-
+        // --- MANEJO DE ARCHIVOS (DRAG & DROP Y SELECCIÓN) ---
+        selectFileBtn.addEventListener('click', () => fileInput.click());
         dropArea.addEventListener('dragover', (e) => {
             e.preventDefault();
             dropArea.classList.add('is-active');
         });
-
         ['dragleave', 'drop'].forEach(event => {
             dropArea.addEventListener(event, () => dropArea.classList.remove('is-active'));
         });
-
         dropArea.addEventListener('drop', (e) => {
             e.preventDefault();
             fileInput.files = e.dataTransfer.files;
             handleFile();
         });
-
         fileInput.addEventListener('change', handleFile);
 
         function handleFile() {
-            const fileName = fileInput.files[0].name;
-            fileMsg.textContent = fileName;
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                fileMsg.textContent = fileName;
+            }
         }
 
+        // --- ENVÍO DEL FORMULARIO Y ANÁLISIS ---
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -166,6 +164,7 @@
             formData.append('situation', document.getElementById('situation').value);
             formData.append('condition', document.getElementById('condition').value);
 
+            // Mostrar estado de carga
             resultsSection.classList.remove('hidden');
             loadingMessage.classList.remove('hidden');
             contentResults.classList.add('hidden');
@@ -177,86 +176,110 @@
                 });
 
                 if (!response.ok) {
-                    throw new Error(`Error ${response.status}: ${response.statusText}`);
+                    const errorText = await response.text();
+                    throw new Error(`Error ${response.status}: ${errorText}`);
                 }
 
                 const result = await response.json();
 
+                // Ocultar carga y mostrar resultados
                 loadingMessage.classList.add('hidden');
                 contentResults.classList.remove('hidden');
+
+                // *** ¡CORRECCIÓN CLAVE! ***
+                // Llamamos a UNA SOLA función que se encarga de actualizar TODA la interfaz
                 updateUI(result);
+
             } catch (error) {
                 console.error('Error en el análisis:', error);
                 loadingMessage.classList.add('hidden');
-                recommendationsList.innerHTML = `<p style="color:red;">Ocurrió un error. Por favor, inténtalo de nuevo. Detalle: ${error.message}</p>`;
+                contentResults.classList.remove('hidden'); // Mostramos la sección para ver el error
+                recommendationsList.innerHTML = `<p style="color:red; font-weight:bold;">Ocurrió un error al analizar el video.</p><p style="color:#555;">Detalle técnico: ${error.message}</p><p>Por favor, intenta con un video más corto o en formato .mp4.</p>`;
             }
         });
 
+        // --- FUNCIÓN CENTRAL PARA ACTUALIZAR LA INTERFAZ ---
+        // Aquí dentro va TODA la lógica para mostrar los datos.
         function updateUI(data) {
+            // 1. ACTUALIZAR ESTADÍSTICAS PRINCIPALES
             document.getElementById('dominantEmotion').textContent = data.dominant_emotion.emotion_es;
             document.getElementById('dominantEmotionIcon').textContent = data.dominant_emotion.icon;
             document.getElementById('dominantPercentage').textContent = `${data.dominant_emotion.percentage.toFixed(1)}% del tiempo`;
             document.getElementById('totalFrames').textContent = data.total_frames;
             document.getElementById('avgConfidence').textContent = `${data.avg_confidence.toFixed(1)}%`;
 
+            // 2. ACTUALIZAR RESUMEN DE OBJETOS
+            const oldObjectCard = document.getElementById('objectSummaryCard');
+            if (oldObjectCard) oldObjectCard.remove(); // Limpia la tarjeta anterior
+
+            const objectSummary = data.object_summary;
+            if (objectSummary && Object.keys(objectSummary).length > 0) {
+                const objectCard = document.createElement('div');
+                objectCard.className = 'stat-card';
+                objectCard.id = 'objectSummaryCard'; // Le damos un ID
+                
+                let objectHTML = '<h3>🔍 Objetos Frecuentes</h3><ul>';
+                for (const [object, count] of Object.entries(objectSummary)) {
+                    objectHTML += `<li>${object} (${count} veces)</li>`;
+                }
+                objectHTML += '</ul>';
+                objectCard.innerHTML = objectHTML;
+                
+                document.querySelector('.stats-grid').appendChild(objectCard);
+            }
+
+            // 3. ACTUALIZAR GRÁFICO DE EMOCIONES
             const ctx = document.getElementById('emotionChart').getContext('2d');
             if (myChart) myChart.destroy();
-
-            const emotionLabels = Object.keys(data.emotion_histogram);
-            const emotionData = Object.values(data.emotion_histogram);
 
             myChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: emotionLabels,
+                    labels: Object.keys(data.emotion_histogram),
                     datasets: [{
                         label: 'Distribución Emocional',
-                        data: emotionData,
+                        data: Object.values(data.emotion_histogram),
                         backgroundColor: ['#667eea', '#ffc107', '#17a2b8', '#28a745', '#dc3545', '#fd7e14', '#6f42c1'],
                     }]
                 },
-                options: {
-                    responsive: true,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Porcentaje de tiempo (%)'
-                            }
-                        }
-                    }
-                }
+                options: { responsive: true }
             });
 
+            // 4. ACTUALIZAR GALERÍA DE MOMENTOS CLAVE (con objetos)
             framesGallery.innerHTML = '';
             data.frames.forEach(frame => {
                 const imgContainer = document.createElement('div');
                 imgContainer.className = 'frame-item';
+                
+                const objectsList = frame.objects.length > 0 
+                    ? `<div class="objects-tag">Objetos: ${frame.objects.join(', ')}</div>` 
+                    : '';
+
                 imgContainer.innerHTML = `
-                    <img src="${frame.image_url}" alt="${frame.emotion}">
+                    <img src="${frame.image_url}" alt="${frame.emotion_es}">
                     <div class="frame-label">
-                        <span class="emotion-tag">${frame.emotion_es}</span>
+                        <span class="emotion-tag">${frame.emotion_es || 'N/A'}</span>
                         <span class="timestamp">${frame.timestamp}</span>
                     </div>
+                    ${objectsList} 
                 `;
                 framesGallery.appendChild(imgContainer);
             });
 
+            // 5. ACTUALIZAR RECOMENDACIONES
             recommendationsList.innerHTML = '';
             data.recommendations.forEach(rec => {
                 const recItem = document.createElement('div');
                 recItem.className = 'recommendation-item';
-                recItem.innerHTML = `
-                    <h3>${rec.title}</h3>
-                    <p>${rec.text}</p>
-                `;
+                recItem.innerHTML = `<h3>${rec.title}</h3><p>${rec.text}</p>`;
                 recommendationsList.appendChild(recItem);
             });
 
+            // 6. ACTUALIZAR BOTÓN DE DESCARGA
             downloadReportBtn.style.display = 'block';
             downloadReportBtn.onclick = () => {
-                window.location.href = `/report/${data.report_id}`;
+                alert("La funcionalidad de descargar reporte aún no está implementada.");
+                // window.location.href = `/report/${data.report_id}`;
             };
         }
     </script>
