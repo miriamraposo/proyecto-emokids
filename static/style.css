@@ -451,3 +451,37 @@ footer {
     .stat-card div { font-size: 2.2rem; }
     .frame-label { padding: 8px; font-size: 0.8rem; }
 }
+/* NUEVO: Contenedor para las etiquetas en los fotogramas */
+.tags-container {
+    padding: 4px 8px;
+    font-size: 0.8em;
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Espacio entre etiquetas */
+}
+
+/* NUEVO: Estilo para la etiqueta de lenguaje corporal */
+.body-language-tag {
+    background-color: #17a2b8; /* Un color azul/verde azulado */
+    color: white;
+    padding: 3px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+/* Ajustes a la tarjeta de estadísticas para que las listas se vean bien */
+.stat-card ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 10px;
+    text-align: left;
+}
+
+.stat-card ul li {
+    background-color: #f0f2f5;
+    padding: 5px 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
