@@ -13,7 +13,7 @@ def get_recommendations_from_gemini(emotion, context, condition, object_summary,
     """
     Genera recomendaciones personalizadas usando la API de Gemini.
     """
-    model = genai.GenerativeModel('gemini-1.5-pro-latest')
+    model = genai.GenerativeModel( "models/gemini-flash-latest")
 
     # Convertimos los resúmenes en texto legible para el prompt
     object_list_str = ", ".join(object_summary.keys()) if object_summary else "ninguno detectado"

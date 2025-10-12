@@ -8,7 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- ... (El header y los pasos 1 y 2 no cambian) ... -->
     <header class="hero">
         <div class="container">
             <h1 class="emokids-title"><span class="emokids-icon">🧠❤️</span> Herramienta EmoKids</h1>
@@ -17,6 +16,7 @@
     </header>
 
     <main class="container">
+        <!-- PASOS 1 Y 2 (SIN CAMBIOS) -->
         <section class="card">
             <h2>Paso 1: Sube un Video</h2>
             <div class="file-drop-area">
@@ -25,60 +25,128 @@
                 <input class="file-input" type="file" id="videoFile" accept="video/*">
             </div>
         </section>
+       
+        <section class="card"> 
+  <h2>Paso 2: Describe la Situación</h2>
 
-        <section class="card">
-            <h2>Paso 2: Describe la Situación</h2>
-            <form id="contextForm">
-                <div class="form-group"><label for="childName">Nombre:</label><input type="text" id="childName" required></div>
-                <div class="form-group"><label for="situation">Contexto:</label><textarea id="situation" rows="3" placeholder="Ej. 'Durante el juego'..." required></textarea></div>
-                <div class="form-group"><label for="condition">Condición:</label><select id="condition" required><option value="">Selecciona...</option><option value="TEA">TEA</option><option value="TDHA">TDAH</option><option value="Otro">Otro</option></select></div>
-                <div class="form-group"><button type="submit" class="button">Iniciar Análisis</button></div>
-            </form>
-        </section>
+  <form id="contextForm">
+    <div class="form-group">
+      <label for="childName">Nombre:</label>
+      <input type="text" id="childName" required>
+    </div>
+
+    <div class="form-group">
+      <label for="situation">Contexto:</label>
+      <textarea id="situation" rows="3" placeholder="Ej. 'Durante el juego'..." required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="condition">Condición:</label>
+      <select id="condition" required>
+        <option value="">Selecciona...</option>
+        <option value="TEA">TEA</option>
+        <option value="TDAH">TDAH</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </div>
+
+    <!-- 🔹 SECCIÓN DE EMAIL DESTACADA -->
+    <div class="form-group email-section">
+    <label for="userEmail">Ingresa tu correo electrónico si quieres recibir  el reporte completo por mail:</label>
+
+      <input type="email" id="userEmail" placeholder="tu.email@ejemplo.com" required>
+    </div>
+
+    <div class="form-group">
+      <button type="submit" class="button">Iniciar Análisis</button>
+    </div>
+  </form>
+</section>
+
+<!-- SECCIÓN DE RESULTADOS (ESTRUCTURA FINAL Y CORRECTA) -->
+<section id="resultsSection" class="card hidden">
+
+  <!-- Contenedor del mensaje de carga -->
+  <div id="loadingMessage" class="loading-message">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Contenedor de TODOS los resultados -->
+  <div id="contentResults" class="hidden">
+    
+    <h2>Resultados del Análisis</h2>
+    <div id="qualityWarning" class="warning-box hidden"></div>
 
 
-        <section id="resultsSection" class="card hidden">
-            <div id="loadingMessage" class="loading-message">
-                <div class="spinner"></div>
-                <p>Analizando el video... Esto puede tomar unos minutos.</p>
-            </div>
 
-            <div id="contentResults" class="hidden">
-                <h2>Resultados del Análisis</h2>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <h3>🎭 Emoción Dominante</h3>
-                        <div id="dominantEmotionIcon">...</div>
-                        <h4 id="dominantEmotion">...</h4>
-                        <p id="dominantPercentage">...</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>📊 Fotogramas Analizados</h3>
-                        <div id="totalFrames">...</div>
-                        <p>Total de fotogramas procesados</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>🎯 Precisión Promedio</h3>
-                        <div id="avgConfidence">...</div>
-                        <p>Confianza del modelo</p>
-                    </div>
-                    <!-- NUEVO: Aquí se insertarán las tarjetas de objetos y lenguaje corporal -->
-                </div>
+<div class="stats-grid">
+  <!-- === FILA SUPERIOR === -->
 
-                <h3>Historial Emocional</h3>
-                <div class="chart-container">
-                    <canvas id="emotionChart"></canvas>
-                </div>
-                
-                <h3>Recomendaciones Personalizadas</h3>
-                <div id="recommendationsList" class="recommendations"></div>
-                
-                <h3>Momentos Clave</h3>
-                <div id="framesGallery" class="frames-gallery"></div>
+  <!-- 1️⃣ Emoción Dominante (Sin cambios) -->
+  <div class="stat-card">
+    <h3>🎭 Emoción Dominante</h3>
+    <div id="dominantEmotionIcon">...</div>
+    <h4 id="dominantEmotion">...</h4>
+    <p id="dominantPercentage">...</p>
+  </div>
 
-                <button class="button download-button" id="downloadReportBtn" style="display:none;">Descargar Reporte</button>
-            </div>
-        </section>
+  <!-- 2️⃣ Fotogramas Analizados (Sin cambios) -->
+  <div class="stat-card">
+    <h3>🎞️ Fotogramas Procesados</h3>
+    <div id="totalFrames">...</div>
+    <p>Fotogramas analizados del video</p>
+  </div>
+
+  <!-- 3️⃣ Precisión Promedio (Sin cambios) -->
+  <div class="stat-card">
+    <h3>🎯 Confianza Promedio</h3>
+    <div id="avgConfidence">...</div>
+    <p>Confianza del modelo de emoción</p>
+  </div>
+
+  <!-- === FILA INFERIOR (AHORA CON CONTENIDO DINÁMICO) === -->
+
+  <!-- 4️⃣ Objetos Frecuentes (Nueva, con ID) -->
+  <div id="objectSummaryCard" class="stat-card hidden">
+    <!-- El JS llenará esto -->
+    <h3>🔍 Objetos Frecuentes</h3>
+    <ul id="objectList"></ul>
+  </div>
+
+  <!-- 5️⃣ Gestos Observados (Nueva, con ID) -->
+  <div id="bodyLanguageCard" class="stat-card hidden">
+    <!-- El JS llenará esto -->
+    <h3>🏃‍♂️ Gestos Observados</h3>
+    <ul id="bodyLanguageList"></ul>
+  </div>
+  
+</div>
+
+
+    <h3>Historial Emocional</h3>
+    <div class="chart-container">
+      <canvas id="emotionChart"></canvas>
+    </div>
+
+    <h3>Recomendaciones Personalizadas</h3>
+    <div id="recommendationsList" class="recommendations"></div>
+
+    <h3>Momentos Clave</h3>
+    <div id="framesGallery" class="frames-gallery"></div>
+
+    <button class="button download-button" id="downloadReportBtn" style="display:none;">Descargar Reporte</button>
+
+    <!-- Sección de automatización -->
+    <div id="automationSection" class="automation-card" style="display:none;">
+      <h3>🚀 Siguiente Paso: Reporte por Correo</h3>
+      <p id="automationMessage">
+        ¡Análisis completado con éxito! El reporte detallado se está procesando y se enviará automáticamente a la dirección de correo registrada.
+      </p>
+      <button class="button" id="automationButton" disabled>✔️ Enviando Reporte...</button>
+    </div>
+  </div>
+</section>
+
     </main>
 
    <footer><p>&copy; 2025 EmoKids.</p></footer>
@@ -98,9 +166,15 @@
         const framesGallery = document.getElementById('framesGallery');
         const downloadReportBtn = document.getElementById('downloadReportBtn');
         let myChart;
+     
+        // =============================================
+        // VARIABLE GLOBAL DECLARADA
+        // =============================================
+        let currentReportId = '';
+
+
 
         // --- MANEJO DE ARCHIVOS ---
-        // ... (Tu código de manejo de archivos es perfecto, no necesita cambios) ...
         selectFileBtn.addEventListener('click', () => fileInput.click());
         dropArea.addEventListener('dragover', (e) => { e.preventDefault(); dropArea.classList.add('is-active'); });
         ['dragleave', 'drop'].forEach(event => { dropArea.addEventListener(event, () => dropArea.classList.remove('is-active')); });
@@ -120,6 +194,7 @@
             formData.append('name', document.getElementById('childName').value);
             formData.append('situation', document.getElementById('situation').value);
             formData.append('condition', document.getElementById('condition').value);
+            formData.append('email', document.getElementById('userEmail').value);
 
             resultsSection.classList.remove('hidden');
             loadingMessage.classList.remove('hidden');
@@ -139,93 +214,143 @@
         });
 
         // --- FUNCIÓN CENTRAL PARA ACTUALIZAR LA INTERFAZ ---
-        function updateUI(data) {
-            // 1. ESTADÍSTICAS PRINCIPALES
-            document.getElementById('dominantEmotion').textContent = data.dominant_emotion.emotion_es;
-            document.getElementById('dominantEmotionIcon').textContent = data.dominant_emotion.icon;
-            document.getElementById('dominantPercentage').textContent = `${data.dominant_emotion.percentage.toFixed(1)}% del tiempo`;
-            document.getElementById('totalFrames').textContent = data.total_frames;
-            document.getElementById('avgConfidence').textContent = `${data.avg_confidence.toFixed(1)}%`;
+    function updateUI(data) {
+    // Guardamos el ID del reporte en la variable global
+    currentReportId = data.report_id;
 
-            // 2. RESUMEN DE OBJETOS Y LENGUAJE CORPORAL
-            const statsGrid = document.querySelector('.stats-grid');
-            // Limpiamos tarjetas anteriores por si se hace un segundo análisis
-            document.getElementById('objectSummaryCard')?.remove();
-            document.getElementById('bodyLanguageCard')?.remove(); // NUEVO
+    // 1. ESTADÍSTICAS PRINCIPALES (Sin cambios)
+    document.getElementById('dominantEmotion').textContent = data.dominant_emotion.emotion_es;
+    document.getElementById('dominantEmotionIcon').textContent = data.dominant_emotion.icon;
+    document.getElementById('dominantPercentage').textContent = `${data.dominant_emotion.percentage.toFixed(1)}% del tiempo`;
+    document.getElementById('totalFrames').textContent = data.total_frames;
+    document.getElementById('avgConfidence').textContent = `${data.avg_confidence.toFixed(1)}%`;
 
-            // Tarjeta de objetos
-            if (data.object_summary && Object.keys(data.object_summary).length > 0) {
-                const objectCard = document.createElement('div');
-                objectCard.className = 'stat-card';
-                objectCard.id = 'objectSummaryCard';
-                let objectHTML = '<h3>🔍 Objetos Frecuentes</h3><ul>';
-                for (const [object, count] of Object.entries(data.object_summary)) {
-                    objectHTML += `<li>${object}</li>`;
-                }
-                objectCard.innerHTML = objectHTML + '</ul>';
-                statsGrid.appendChild(objectCard);
-            }
+    // 2. RESUMEN DE OBJETOS Y LENGUAJE CORPORAL (VERSIÓN CORREGIDA Y LIMPIA)
+    const objectCard = document.getElementById('objectSummaryCard');
+    const objectList = document.getElementById('objectList');
+    const bodyCard = document.getElementById('bodyLanguageCard');
+    const bodyLanguageList = document.getElementById('bodyLanguageList');
 
-            // NUEVO: Tarjeta de Lenguaje Corporal
-            if (data.body_language_summary && Object.keys(data.body_language_summary).length > 0) {
-                const bodyCard = document.createElement('div');
-                bodyCard.className = 'stat-card';
-                bodyCard.id = 'bodyLanguageCard';
-                let bodyHTML = '<h3>🏃‍♂️ Gestos Observados</h3><ul>';
-                for (const [gesture, count] of Object.entries(data.body_language_summary)) {
-                    bodyHTML += `<li>${gesture}</li>`;
-                }
-                bodyCard.innerHTML = bodyHTML + '</ul>';
-                statsGrid.appendChild(bodyCard);
-            }
+    // Limpiamos las listas por si hay análisis previos
+    objectList.innerHTML = '';
+    bodyLanguageList.innerHTML = '';
 
-            // 3. GRÁFICO DE EMOCIONES
-            // ... (Tu código del gráfico es perfecto, no necesita cambios) ...
-            const ctx = document.getElementById('emotionChart').getContext('2d');
-            if (myChart) myChart.destroy();
-            myChart = new Chart(ctx, { type: 'bar', data: { labels: Object.keys(data.emotion_histogram), datasets: [{ label: 'Distribución Emocional', data: Object.values(data.emotion_histogram), backgroundColor: ['#667eea', '#ffc107', '#17a2b8', '#28a745', '#dc3545', '#fd7e14', '#6f42c1'] }] }, options: { responsive: true } });
-
-
-            // 4. GALERÍA DE MOMENTOS CLAVE
-            framesGallery.innerHTML = '';
-            data.frames.forEach(frame => {
-                const imgContainer = document.createElement('div');
-                imgContainer.className = 'frame-item';
-                
-                // NUEVO: Creamos las etiquetas para objetos y lenguaje corporal
-                const objectsTag = frame.objects.length > 0 
-                    ? `<div class="objects-tag">🔍 ${frame.objects.join(', ')}</div>` : '';
-                
-                const bodyLangTag = frame.body_language.length > 0 
-                    ? `<div class="body-language-tag">🏃‍♂️ ${frame.body_language.join(', ')}</div>` : '';
-
-                imgContainer.innerHTML = `
-                    <img src="${frame.image_url}" alt="${frame.emotion_es}">
-                    <div class="frame-label">
-                        <span class="emotion-tag">${frame.emotion_es || 'N/A'}</span>
-                        <span class="timestamp">${frame.timestamp}</span>
-                    </div>
-                    <div class="tags-container">
-                        ${objectsTag}
-                        ${bodyLangTag}
-                    </div>
-                `;
-                framesGallery.appendChild(imgContainer);
-            });
-
-            // 5. RECOMENDACIONES
-            // ... (Tu código de recomendaciones es perfecto) ...
-            recommendationsList.innerHTML = '';
-            data.recommendations.forEach(rec => {
-                const recItem = document.createElement('div');
-                recItem.className = 'recommendation-item';
-                recItem.innerHTML = `<h3>${rec.title}</h3><p>${rec.text}</p>`;
-                recommendationsList.appendChild(recItem);
-            });
-
-            // 6. BOTÓN DE DESCARGA
-            downloadReportBtn.style.display = 'block';
+    // Llenamos la tarjeta de objetos si hay datos
+    if (data.object_summary && Object.keys(data.object_summary).length > 0) {
+        for (const [object, count] of Object.entries(data.object_summary)) {
+            const listItem = document.createElement('li');
+            listItem.textContent = object;
+            objectList.appendChild(listItem);
         }
+        objectCard.classList.remove('hidden'); // La hacemos visible
+    } else {
+        objectCard.classList.add('hidden'); // La ocultamos si no hay datos
+    }
+
+    // Llenamos la tarjeta de gestos si hay datos
+    if (data.body_language_summary && Object.keys(data.body_language_summary).length > 0) {
+        for (const [gesture, count] of Object.entries(data.body_language_summary)) {
+            const listItem = document.createElement('li');
+            listItem.textContent = gesture;
+            bodyLanguageList.appendChild(listItem);
+        }
+        bodyCard.classList.remove('hidden'); // La hacemos visible
+    } else {
+        bodyCard.classList.add('hidden'); // La ocultamos si no hay datos
+    }
+    // 3. GRÁFICO DE EMOCIONES (Tu código, sin cambios)
+    const ctx = document.getElementById('emotionChart').getContext('2d');
+    if (myChart) myChart.destroy();
+    myChart = new Chart(ctx, { type: 'bar', data: { labels: Object.keys(data.emotion_histogram), datasets: [{ label: 'Distribución Emocional', data: Object.values(data.emotion_histogram), backgroundColor: ['#667eea', '#ffc107', '#17a2b8', '#28a745', '#dc3545', '#fd7e14', '#6f42c1'] }] }, options: { responsive: true } });
+
+    // 4. GALERÍA DE MOMENTOS CLAVE (Tu código, sin cambios)
+    framesGallery.innerHTML = '';
+    data.frames.forEach(frame => {
+        const imgContainer = document.createElement('div');
+        imgContainer.className = 'frame-item';
+        const objectsTag = frame.objects.length > 0 ? `<div class="objects-tag">🔍 ${frame.objects.join(', ')}</div>` : '';
+        const bodyLangTag = frame.body_language.length > 0 ? `<div class="body-language-tag">🏃‍♂️ ${frame.body_language.join(', ')}</div>` : '';
+        imgContainer.innerHTML = `<img src="${frame.image_url}" alt="${frame.emotion_es}"><div class="frame-label"><span class="emotion-tag">${frame.emotion_es || 'N/A'}</span><span class="timestamp">${frame.timestamp}</span></div><div class="tags-container">${objectsTag}${bodyLangTag}</div>`;
+        framesGallery.appendChild(imgContainer);
+    });
+
+    // 5. RECOMENDACIONES (Tu código, sin cambios)
+    recommendationsList.innerHTML = '';
+    data.recommendations.forEach(rec => {
+        const recItem = document.createElement('div');
+        recItem.className = 'recommendation-item';
+        recItem.innerHTML = `<h3>${rec.title}</h3><p>${rec.text}</p>`;
+        recommendationsList.appendChild(recItem);
+    });
+
+    // 6. BOTÓN DE DESCARGA (Tu código, sin cambios)
+    downloadReportBtn.style.display = 'block';
+
+    const qualityWarning = document.getElementById('qualityWarning');
+
+    // 2. Comprobamos si el mensaje de calidad existe en los datos que nos envió el backend.
+    if (data.analysis_quality_message) {
+        // Si existe, le ponemos el texto del mensaje y lo hacemos visible.
+        qualityWarning.textContent = data.analysis_quality_message;
+        qualityWarning.classList.remove('hidden');
+    } else {
+        // Si no existe, nos aseguramos de que esté oculto (importante para análisis sucesivos).
+        qualityWarning.classList.add('hidden');
+    }
+
+    // =========================================================
+    // 7. LÓGICA DE AUTOMATIZACIÓN (ESTA ES LA PARTE CORREGIDA)
+    // =========================================================
+    const automationSection = document.getElementById('automationSection');
+    const automationButton = document.getElementById('automationButton');
+    const automationMessage = document.getElementById('automationMessage');
+    
+    // Hacemos visible la sección de automatización
+    automationSection.style.display = 'block';
+
+    // Extraemos el email del usuario de los resultados que nos dio el backend
+    const userEmail = data.user_email;
+
+    // Personalizamos el mensaje y activamos el botón
+    automationMessage.innerHTML = `Haz clic para enviar este reporte a tu correo: <strong>${userEmail}</strong>`;
+    automationButton.textContent = 'Enviar Reporte por Email';
+    automationButton.disabled = false; // ¡Importante activar el botón!
+
+    // Asignamos la función de envío al evento 'onclick' del botón.
+    // Usamos .onclick para asegurarnos de que solo haya un evento asignado,
+    // evitando errores si esta función se llamara varias veces.
+    automationButton.onclick = async () => {
+        if (!currentReportId) {
+            alert('No se encontró un ID de reporte para enviar.');
+            return;
+        }
+
+        // Deshabilitamos el botón para evitar múltiples clics
+        automationButton.textContent = 'Enviando...';
+        automationButton.disabled = true;
+
+        try {
+            // Llamamos al endpoint '/notify' del backend
+            const response = await fetch(`/notify/${currentReportId}`, { method: 'POST' });
+            const result = await response.json();
+
+            if (response.ok) {
+                automationButton.textContent = '✅ ¡Enviado con Éxito!';
+                automationButton.style.backgroundColor = '#28a745'; // Color verde de éxito
+                automationMessage.textContent = 'Revisa tu bandeja de entrada.';
+            } else {
+                // Si hay un error, lo mostramos y reactivamos el botón
+                throw new Error(result.message || 'Error desconocido del servidor.');
+            }
+        } catch (error) {
+            alert(`Error al enviar la notificación: ${error.message}`);
+            automationButton.textContent = 'Reintentar Envío';
+            automationButton.disabled = false;
+        }
+        
+    };
+}
     </script>
+    
 </body>
 </html>

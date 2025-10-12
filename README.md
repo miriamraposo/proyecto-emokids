@@ -22,15 +22,21 @@ La aplicación combina múltiples técnicas de visión por computadora para dete
 
 ⚙️ **Tecnologías Utilizadas**
 
-*   **Backend:** Python, Flask, Numpy
+*   **Backend:** Python, Flask
 *   **Visión por Computadora:**
     *   OpenCV: Detección inicial de rostros y procesamiento de video.
-    *   FER (Facial Emotion Recognition): Reconocimiento de emociones faciales.
+    *   FER: Reconocimiento de emociones faciales.
     *   Ultralytics YOLOv8: Detección de objetos en tiempo real para análisis de contexto.
     *   **MediaPipe (de Google):** Para la estimación de pose corporal en tiempo real, identificando los puntos clave del cuerpo para analizar gestos y posturas.
 *   **IA Generativa:**
     *   Google Gemini API: Generación de recomendaciones personalizadas.
 *   **Frontend:** HTML5, CSS3, JavaScript (Vanilla).
+
+*   **Automatizaciones  y Notificaciones:**
+    *  n8n.io (Self-Hosted):Plataforma de automatización de flujos de trabajo utilizada para orquestar    el  envío de reportes por correo electrónico.
+       Webhook: El puente de comunicación entre la aplicación Flask y el workflow de n8n, permitiendo iniciar el proceso de notificación de forma segura.
+       SMTP: Protocolo estándar utilizado para el envío de los correos electrónicos desde el workflow de n8n, asegurando compatibilidad con cualquier proveedor de email.
+
 
 🛠️ **Instalación y Puesta en Marcha**
 
@@ -38,7 +44,8 @@ Sigue estos pasos cuidadosamente para configurar y ejecutar el proyecto.
 
 **1. Requisito Fundamental: Versión de Python**
 
-Es absolutamente crucial tener **Python 3.11** instalado en tu sistema. Librerías clave como TensorFlow (usada por FER) y Ultralytics en las versiones especificadas no son compatibles con Python 3.12 o superior.
+Es absolutamente crucial tener **Python 3.11** instalado en tu sistema. Es absolutamente crucial tener Python 3.11 instalado en tu sistema. El ecosistema de librerías de Inteligencia Artificial de este proyecto (Fer, MediaPipe, Ultralytics) depende de versiones muy específicas de TensorFlow y otras librerías base.
+Para garantizar una instalación estable y evitar los complejos conflictos de dependencias que son comunes en este campo, se requiere Python 3.11. No se ha verificado la compatibilidad con Python 3.12 o superior, por lo que su uso podría causar errores durante la instalación.
 
 **2. Clonar el Repositorio**
 ```bash
@@ -87,6 +94,36 @@ Necesitas una clave de API de Google Gemini para que las recomendaciones funcion
     *   **Paso 2:** Completa el formulario con el nombre del niño, el contexto de la situación y la condición de comunicación.
     *   **Paso 3:** Haz clic en "Iniciar Análisis" y espera a que el procesamiento termine.
     *   **Paso 4:** Revisa los resultados, que incluirán la emoción dominante, el lenguaje corporal, los objetos detectados y las recomendaciones personalizadas.
+
+
+* 🔌**Integración Opcional: Notificaciones por Email con n8n**
+
+La aplicación incluye una funcionalidad para enviar el reporte del análisis por correo electrónico. Esta característica se gestiona a través de [n8n.io](https://n8n.io/), una plataforma de automatización de flujos de trabajo.
+
+Para activar esta función, necesitas tener tu propia instancia de n8n (Cloud o Self-Hosted) y configurar un workflow simple que reciba los datos.
+
+* **Pasos para la Conexión**
+
+* 1️⃣ **Crea un Workflow en n8n**
+- El workflow debe comenzar con un nodo **Webhook**.  
+- Al activarlo, n8n te proporcionará una **URL de Webhook**. Cópiala.
+
+* 2️⃣ **Configura el Endpoint en EmoKids**
+1. Abre el archivo `app.py`.
+2. Busca la variable `N8N_WEBHOOK_URL` cerca del principio del archivo.
+3. Pega la URL de tu Webhook de n8n entre las comillas:
+
+
+* **!! IMPORTANTE: Reemplaza esta URL por la URL de tu Webhook de n8n !!**
+N8N_WEBHOOK_URL = "URL_DE_TU_WEBHOOK_DE_N8N_AQUI"
+3️⃣ **Construye el Flujo en n8n**
+
+El workflow básico recomendado es:
+Webhook → Edit Fields (para componer el HTML del correo) → Send Email (usando SMTP o un nodo de Gmail).
+
+**Nota:** Este README no cubre la instalación y configuración de n8n. Para ello, consulta la documentación oficial de n8n.
+
+
 
 📂 **Estructura del Proyecto**
 ```
